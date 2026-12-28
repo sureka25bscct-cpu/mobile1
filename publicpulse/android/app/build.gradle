@@ -1,0 +1,79 @@
+plugins {
+    id "com.android.application"
+}
+
+def releaseSigningValues = [
+    storeFile: System.getenv("PUBLICPULSE_KEYSTORE_PATH"),
+    storePassword: System.getenv("PUBLICPULSE_KEYSTORE_PASSWORD"),
+    keyAlias: System.getenv("PUBLICPULSE_KEY_ALIAS"),
+    keyPassword: System.getenv("PUBLICPULSE_KEY_PASSWORD")
+]
+def hasReleaseSigning = releaseSigningValues.values().every {
+    it != null && !it.trim().isEmpty()
+}
+
+android {
+    namespace "com.publicpulse.app"
+    compileSdk 36
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("playRelease") {
+                storeFile file(releaseSigningValues.storeFile)
+                storePassword releaseSigningValues.storePassword
+                keyAlias releaseSigningValues.keyAlias
+                keyPassword releaseSigningValues.keyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.getByName("playRelease")
+            }
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.publicpulse.app"
+        minSdk 23
+        targetSdk 36
+        versionCode 1
+        versionName "1.0.0"
+    }
+}
+
+tasks.register("verifyPlayReleaseSigning") {
+    doLast {
+        def missing = releaseSigningValues.findAll { key, value ->
+            value == null || value.trim().isEmpty()
+        }.keySet()
+        if (!missing.isEmpty()) {
+            throw new GradleException(
+                "Release signing is not configured. Run android\\build-play-release.ps1."
+            )
+        }
+        if (!file(releaseSigningValues.storeFile).isFile()) {
+            throw new GradleException("The configured upload keystore does not exist.")
+        }
+    }
+}
+
+tasks.matching { it.name in ["packageRelease", "bundleRelease"] }.configureEach {
+    dependsOn(tasks.named("verifyPlayReleaseSigning"))
+}
+
+def webAssetsDirectory = layout.buildDirectory.dir("generated/publicpulseAssets")
+
+tasks.register("copyPublicPulseWebAssets", Copy) {
+    from(rootProject.projectDir.parentFile) {
+        include "index.html", "styles.css", "app.js"
+    }
+    into(webAssetsDirectory)
+}
+
+android.sourceSets.main.assets.srcDir(webAssetsDirectory.get().asFile)
+tasks.named("preBuild").configure {
+    dependsOn(tasks.named("copyPublicPulseWebAssets"))
+}

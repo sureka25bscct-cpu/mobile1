@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PublicPulse — Your Voice. Your City. Your Change.</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-view="home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="2 12 6 12 9 5 13 19 16 12 22 12" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">PublicPulse</span>
+          <span class="brand-tagline">Your Voice. Your City. Your Change.</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" data-view="home" class="active">Home</a>
+        <a href="#about" data-view="about">About</a>
+        <a href="#services" data-view="services">Services</a>
+        <a href="#generator" data-view="generator">AI Generator</a>
+        <a href="#create" data-view="create">Create Complaint</a>
+        <a href="#track" data-view="track">Track</a>
+        <a href="#history" data-view="history">History</a>
+        <a href="#admin" data-view="admin">Admin</a>
+        <a href="#contact" data-view="contact">Contact</a>
+        <a href="#profile" data-view="profile" id="navProfileLink">Profile</a>
+        <a href="#register" data-view="register" id="navRegisterLink">Register</a>
+        <a href="#login" data-view="login" id="navLoginLink">Login</a>
+        <a href="#logout" id="navLogoutLink" class="hidden">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div class="hero card hero-split">
+        <div class="hero-copy">
+          <span class="badge">Civic Issue &amp; AI Drafting Platform</span>
+          <h1>Your Voice. Your City. Your Change.</h1>
+          <p class="subtitle">
+            Report local public issues in seconds, turn everyday English or Tamil descriptions into
+            formal complaints with AI, and track every update from submission to resolution.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-primary" data-go="generator">Try AI Generator</button>
+            <button class="btn btn-outline" data-go="create">Submit Complaint</button>
+            <button class="btn btn-outline" data-go="track">Track by ID</button>
+          </div>
+          <div class="trust-row">
+            <span>✓ Simple &amp; Free to Use</span>
+            <span>✓ English &amp; Tamil Friendly</span>
+            <span>✓ Live Status Tracking</span>
+          </div>
+        </div>
+        <div class="hero-preview" aria-hidden="true">
+          <div class="preview-card">
+            <div class="preview-head">
+              <strong>PP-1001</strong>
+              <span class="status-pill status-In-Progress">In Progress</span>
+            </div>
+            <p class="preview-title">Large pothole near Main Bus Stand</p>
+            <p class="preview-meta">Roads &bull; Main Road, Chennai</p>
+            <div class="timeline">
+              <div class="tl-step done"><span class="tl-dot"></span><span>Submitted</span></div>
+              <div class="tl-step done"><span class="tl-dot"></span><span>Under Review</span></div>
+              <div class="tl-step active"><span class="tl-dot"></span><span>In Progress</span></div>
+              <div class="tl-step"><span class="tl-dot"></span><span>Resolved</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <span class="stat-label">Total Complaints</span>
+          <strong class="stat-value" id="statTotal">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Pending / In Progress</span>
+          <strong class="stat-value" id="statPending">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Resolved</span>
+          <strong class="stat-value" id="statResolved">0</strong>
+        </div>
+      </div>
+
+      <div class="card intro-card">
+        <h2>Welcome to PublicPulse</h2>
+        <p>
+          <strong>PublicPulse</strong> helps citizens speak up about everyday local issues — from potholes
+          and broken streetlights to garbage collection and water supply problems. Describe the issue in
+          simple English or Tamil, generate a clear formal complaint in seconds, and track every update
+          from submission to resolution in one easy-to-use place.
+        </p>
+      </div>
+
+      <div class="section-head">
+        <h2>How PublicPulse Works</h2>
+        <p class="muted">Three simple steps designed for citizens of all ages.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card feature-card">
+          <span class="step-num">1</span>
+          <h3>Describe Simply</h3>
+          <p>Write your issue in everyday English or Tamil — no formal wording needed.</p>
+        </div>
+        <div class="card feature-card">
+          <span class="step-num">2</span>
+          <h3>Generate Formally</h3>
+          <p>Get a structured, polite complaint letter you can edit, copy, or submit right away.</p>
+        </div>
+        <div class="card feature-card">
+          <span class="step-num">3</span>
+          <h3>Track Status</h3>
+          <p>Receive a unique Complaint ID and follow every update until the issue is resolved.</p>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Report by Category</h2>
+        <p class="muted">Pick a common civic issue to start drafting a complaint immediately.</p>
+      </div>
+      <div class="cat-grid">
+        <button class="cat-card" data-category="Road damage and potholes"><span>🚧</span><strong>Roads &amp; Potholes</strong></button>
+        <button class="cat-card" data-category="Garbage and waste management"><span>🗑️</span><strong>Garbage &amp; Waste</strong></button>
+        <button class="cat-card" data-category="Water supply problems"><span>💧</span><strong>Water Supply</strong></button>
+        <button class="cat-card" data-category="Drainage and sewage"><span>🌧️</span><strong>Drainage &amp; Sewage</strong></button>
+        <button class="cat-card" data-category="Streetlight issues"><span>💡</span><strong>Streetlights</strong></button>
+        <button class="cat-card" data-category="Public sanitation"><span>🧼</span><strong>Public Sanitation</strong></button>
+        <button class="cat-card" data-category="Traffic and public safety"><span>🚦</span><strong>Traffic &amp; Safety</strong></button>
+        <button class="cat-card" data-category="Other public issues"><span>📋</span><strong>Other Issues</strong></button>
+      </div>
+
+      <div class="card cta-banner">
+        <div>
+          <h2>Ready to raise a local issue?</h2>
+          <p class="muted">Draft a clear, respectful complaint in under a minute.</p>
+        </div>
+        <button class="btn btn-primary" data-go="generator">Start Now</button>
+      </div>
+    </section>
+
+    <!-- AI GENERATOR -->
+    <section id="view-generator" class="view">
+      <div class="card">
+        <h2>AI Complaint Generator</h2>
+        <p class="muted">Enter a short description in everyday English or Tamil. We will format it into a formal complaint without inventing fake facts.</p>
+
+        <div class="form-grid">
+          <label>
+            Category
+            <select id="aiCategory">
+              <option>Road damage and potholes</option>
+              <option>Garbage and waste management</option>
+              <option>Water supply problems</option>
+              <option>Drainage and sewage</option>
+              <option>Streetlight issues</option>
+              <option>Public sanitation</option>
+              <option>Traffic and public safety</option>
+              <option>Other public issues</option>
+            </select>
+          </label>
+          <label>
+            Location (Street / Area)
+            <input type="text" id="aiLocation" placeholder="e.g., Main Road near Bus Stand" />
+          </label>
+        </div>
+
+        <label>
+          Describe the problem in simple language
+          <textarea id="aiInput" rows="3" placeholder="e.g., There is a big pothole near my street. It is dangerous for bikes."></textarea>
+        </label>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnGenerate">Generate Complaint</button>
+          <button class="btn btn-outline" id="btnRegenerate">Regenerate</button>
+          <button class="btn btn-outline" id="btnCopy">Copy Complaint</button>
+          <button class="btn btn-outline" id="btnUseInForm">Use in Submission Form</button>
+        </div>
+
+        <label style="margin-top: 16px;">
+          Generated Formal Complaint (Editable)
+          <textarea id="aiOutput" rows="11" placeholder="Your generated formal complaint will appear here..."></textarea>
+        </label>
+        <p class="hint" id="aiHint"></p>
+      </div>
+    </section>
+
+    <!-- CREATE COMPLAINT -->
+    <section id="view-create" class="view">
+      <div class="card">
+        <h2>Create &amp; Submit Complaint</h2>
+        <p class="notice">
+          <strong>Important:</strong> Submitting through PublicPulse saves and tracks your complaint locally in this demo app. It does not automatically register an official government ticket unless an authorized integration is connected.
+        </p>
+
+        <form id="complaintForm">
+          <div class="form-grid">
+            <label>
+              Complaint Title *
+              <input type="text" id="cTitle" required placeholder="e.g., Large pothole on 2nd Cross Street" />
+            </label>
+            <label>
+              Problem Category *
+              <select id="cCategory" required>
+                <option>Road damage and potholes</option>
+                <option>Garbage and waste management</option>
+                <option>Water supply problems</option>
+                <option>Drainage and sewage</option>
+                <option>Streetlight issues</option>
+                <option>Public sanitation</option>
+                <option>Traffic and public safety</option>
+                <option>Other public issues</option>
+              </select>
+            </label>
+            <label>
+              Location / Landmark *
+              <input type="text" id="cLocation" required placeholder="Street name or landmark" />
+            </label>
+            <label>
+              City &amp; District *
+              <input type="text" id="cCity" required placeholder="e.g., Chennai, Tamil Nadu" />
+            </label>
+            <label>
+              Date of Incident *
+              <input type="date" id="cDate" required />
+            </label>
+            <label>
+              Department / Authority *
+              <select id="cDepartment" required>
+                <option>Municipal Corporation — Roads</option>
+                <option>Sanitation &amp; Waste Management</option>
+                <option>Water Supply &amp; Sewerage Board</option>
+                <option>Electricity &amp; Streetlights</option>
+                <option>Traffic &amp; Public Safety</option>
+                <option>General Civic Administration</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Detailed Problem Description *
+            <textarea id="cDescription" rows="5" required placeholder="Describe the issue clearly..."></textarea>
+          </label>
+
+          <label>
+            Upload Image Evidence (optional)
+            <input type="file" id="cImage" accept="image/*" />
+          </label>
+          <div id="imagePreviewWrap" class="hidden">
+            <img id="imagePreview" alt="Evidence preview" class="preview-img" />
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Submit Complaint</button>
+          </div>
+        </form>
+        <div id="submitResult" class="success-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- TRACK -->
+    <section id="view-track" class="view">
+      <div class="card">
+        <h2>Track Complaint</h2>
+        <p class="muted">Enter your unique Complaint ID (e.g., <code>PP-1001</code>) to check its current status and history.</p>
+        <div class="search-row">
+          <input type="text" id="trackInput" placeholder="Enter Complaint ID (e.g. PP-1001)" />
+          <button class="btn btn-primary" id="btnTrack">Search</button>
+        </div>
+        <div id="trackResult" style="margin-top: 16px;"></div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="view-history" class="view">
+      <div class="card">
+        <h2>Complaint History</h2>
+        <p class="muted">All complaints submitted in this browser are listed below.</p>
+        <div id="historyList" class="complaint-list"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="view-admin" class="view">
+      <div class="card">
+        <div class="admin-header">
+          <div>
+            <h2>Admin Dashboard</h2>
+            <p class="muted">Review complaints, filter by status, and post administrative updates.</p>
+          </div>
+          <select id="adminFilter">
+            <option value="All">All Statuses</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Under Review">Under Review</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div id="adminList" class="complaint-list"></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="view-services" class="view">
+      <div class="card">
+        <h2>Our Services</h2>
+        <p class="muted">Everything citizens need to report local issues clearly and track progress.</p>
+        <div class="grid-3">
+          <div class="card feature-card">
+            <h3>AI Complaint Drafting</h3>
+            <p>Convert simple English or Tamil descriptions into polite, formal complaint letters.</p>
+            <button class="btn btn-outline" data-go="generator">Open Generator</button>
+          </div>
+          <div class="card feature-card">
+            <h3>Issue Submission</h3>
+            <p>Attach location, department, and photo evidence to receive a unique tracking ID.</p>
+            <button class="btn btn-outline" data-go="create">Submit Issue</button>
+          </div>
+          <div class="card feature-card">
+            <h3>Status Tracking</h3>
+            <p>Follow updates from Submitted to Resolved and review full status history anytime.</p>
+            <button class="btn btn-outline" data-go="track">Track Complaint</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="view-login" class="view">
+      <div class="card" style="max-width: 520px; margin: 0 auto;">
+        <h2 id="authTitle">Login to PublicPulse</h2>
+        <p class="muted" id="authSubtitle">Sign in with your demo account stored locally in this browser.</p>
+
+        <div id="loggedInPanel" class="hidden">
+          <div class="success-box" style="margin-top: 0;">
+            Signed in as <strong id="loggedInName"></strong> (<span id="loggedInRole"></span>).
+          </div>
+          <div class="btn-row" style="margin-top: 14px;">
+            <button class="btn btn-primary" data-go="create">Create Complaint</button>
+            <button class="btn btn-outline" id="btnLogout" type="button">Logout</button>
+          </div>
+        </div>
+
+        <form id="authForm">
+          <label id="authNameWrap" class="hidden">
+            Full Name
+            <input type="text" id="authName" placeholder="Your full name" />
+          </label>
+          <label>
+            Email Address
+            <input type="email" id="authEmail" required placeholder="you@example.com" />
+          </label>
+          <label>
+            Password
+            <div style="display:flex; gap:8px;">
+              <input type="password" id="authPassword" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters" style="flex:1;" />
+              <button type="button" class="btn btn-outline" id="btnTogglePwd" aria-label="Show password">Show</button>
+            </div>
+          </label>
+          <p class="notice" style="margin: 8px 0 14px; font-size: 0.84rem;">
+            <strong>Security note:</strong> Passwords are hashed locally with SHA-256 for this browser demo. For production use, connect a backend server with <code>bcrypt</code> hashing and secure sessions.
+          </p>
+          <label id="authRoleWrap" class="hidden">
+            Account Type
+            <select id="authRole">
+              <option value="Citizen">Citizen</option>
+              <option value="Admin">Administrator</option>
+            </select>
+          </label>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary" id="authSubmitBtn">Login</button>
+            <button type="button" class="btn btn-outline" id="authToggleBtn">Need an account? Register</button>
+            <button type="button" class="btn btn-outline" id="btnShowForgot">Forgot Password?</button>
+          </div>
+        </form>
+        <div id="forgotPanel" class="hidden" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+          <h3 style="margin: 0 0 6px;">Reset Password (Demo)</h3>
+          <p class="muted" style="font-size: 0.86rem;">Enter your registered email and choose a new strong password. (Production apps should send a verified email link from a backend server.)</p>
+          <form id="forgotForm">
+            <label>
+              Registered Email
+              <input type="email" id="fpEmail" required placeholder="you@example.com" />
+            </label>
+            <label>
+              New Password
+              <input type="password" id="fpNewPwd" required minlength="8" placeholder="8+ chars, uppercase, lowercase, number" />
+            </label>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Reset Password</button>
+              <button type="button" class="btn btn-outline" id="btnCancelForgot">Cancel</button>
+            </div>
+          </form>
+          <p class="hint" id="fpHint"></p>
+        </div>
+        <p class="hint" id="authHint"></p>
+      </div>
+    </section>
+
+    <!-- REGISTER -->
+    <section id="view-register" class="view">
+      <div class="card" style="max-width: 560px; margin: 0 auto;">
+        <h2>Create Your PublicPulse Account</h2>
+        <p class="muted">Register as a citizen or administrator to submit and manage complaints.</p>
+        <form id="registerForm">
+          <div class="form-grid">
+            <label>
+              Full Name *
+              <input type="text" id="regName" required placeholder="e.g., Priya Kumar" />
+            </label>
+            <label>
+              Phone Number
+              <input type="tel" id="regPhone" placeholder="+91 90000 00000" />
+            </label>
+          </div>
+          <label>
+            Email Address *
+            <input type="email" id="regEmail" required placeholder="you@example.com" />
+          </label>
+          <div class="form-grid">
+            <label>
+              City / District *
+              <input type="text" id="regCity" required placeholder="e.g., Chennai, Tamil Nadu" />
+            </label>
+            <label>
+              Account Type *
+              <select id="regRole">
+                <option value="Citizen">Citizen</option>
+                <option value="Admin">Administrator</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-grid">
+            <label>
+              Password *
+              <input type="password" id="regPassword" required minlength="6" placeholder="At least 6 characters" />
+            </label>
+            <label>
+              Confirm Password *
+              <input type="password" id="regConfirm" required minlength="6" placeholder="Re-enter password" />
+            </label>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Create Account</button>
+            <button type="button" class="btn btn-outline" data-go="login">Already have an account? Login</button>
+          </div>
+        </form>
+        <p class="hint" id="regHint"></p>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="view-profile" class="view">
+      <div class="card" style="max-width: 680px; margin: 0 auto;">
+        <div id="profileSignedOut">
+          <h2>User Profile</h2>
+          <p class="muted">Please sign in to view and manage your PublicPulse profile.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" data-go="login">Login</button>
+            <button class="btn btn-outline" data-go="register">Create Account</button>
+          </div>
+        </div>
+
+        <div id="profileSignedIn" class="hidden">
+          <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:20px;">
+            <span class="brand-logo" id="profileAvatar" style="width:56px; height:56px; font-size:1.3rem; font-weight:700;">U</span>
+            <div>
+              <h2 id="profileDisplayName" style="margin:0;">User Name</h2>
+              <p class="muted" style="margin:2px 0 0;"><span id="profileEmail"></span> &bull; <span class="status-pill" id="profileRoleBadge">Citizen</span></p>
+            </div>
+          </div>
+
+          <form id="profileForm">
+            <div class="form-grid">
+              <label>
+                Full Name
+                <input type="text" id="profName" required />
+              </label>
+              <label>
+                Phone Number
+                <input type="tel" id="profPhone" placeholder="+91 90000 00000" />
+              </label>
+            </div>
+            <label>
+              City / District
+              <input type="text" id="profCity" placeholder="e.g., Chennai, Tamil Nadu" />
+            </label>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+              <button type="button" class="btn btn-outline" data-go="history">View History</button>
+              <button type="button" class="btn btn-outline" id="btnProfileLogout">Logout</button>
+            </div>
+          </form>
+          <p class="hint" id="profileHint"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="view-about" class="view">
+      <div class="card">
+        <h2>About PublicPulse</h2>
+        <p>
+          <strong>PublicPulse</strong> is a civic-issue reporting and complaint-drafting platform built around
+          the tagline <em>"Your Voice. Your City. Your Change."</em>
+        </p>
+        <p>
+          It makes reporting local problems simple for every age group by turning everyday descriptions into
+          well-structured formal complaints and providing transparent status tracking.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="view-contact" class="view">
+      <div class="card">
+        <h2>Contact Us</h2>
+        <p class="muted">Have feedback or suggestions for PublicPulse? Send a quick message.</p>
+        <form id="contactForm">
+          <div class="form-grid">
+            <label>
+              Your Name
+              <input type="text" required placeholder="Full name" />
+            </label>
+            <label>
+              Email Address
+              <input type="email" required placeholder="you@example.com" />
+            </label>
+          </div>
+          <label>
+            Message
+            <textarea rows="4" required placeholder="How can we help?"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+        <p class="hint" id="contactHint"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <span class="brand-logo brand-logo-sm" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="2 12 6 12 9 5 13 19 16 12 22 12" />
+            </svg>
+          </span>
+          <strong>PublicPulse</strong>
+        </div>
+        <p class="footer-muted">Your Voice. Your City. Your Change.</p>
+        <p class="footer-muted">Empowering citizens to draft clear complaints and track local public issues.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home" data-go="home">Home</a></li>
+          <li><a href="#about" data-go="about">About Us</a></li>
+          <li><a href="#services" data-go="services">Services</a></li>
+          <li><a href="#generator" data-go="generator">AI Complaint Generator</a></li>
+          <li><a href="#track" data-go="track">Track Complaint</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Information</h4>
+        <ul class="footer-links footer-contact">
+          <li>Email: support@publicpulse.example</li>
+          <li>Phone: +91 90000 00000</li>
+          <li>Location: Chennai, Tamil Nadu, India</li>
+          <li>Hours: Mon–Sat, 9:00 AM – 6:00 PM IST</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        &copy; 2026 PublicPulse. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
